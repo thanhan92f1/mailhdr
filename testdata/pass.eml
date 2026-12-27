@@ -1,0 +1,26 @@
+Return-Path: <bounce+abc@mail.example.com>
+Delivered-To: alice@example.net
+Received: from mx.example.net (localhost [127.0.0.1])
+	by imap.example.net (Postfix) with ESMTP id 4B2C1A0012
+	for <alice@example.net>; Sat, 26 Dec 2026 09:00:07 +0700 (+07)
+Authentication-Results: mx.example.net;
+	spf=pass (sender IP is 192.0.2.25) smtp.mailfrom=bounce+abc@mail.example.com;
+	dkim=pass (2048-bit key) header.d=example.com header.s=s1 header.b=AbCdEf12;
+	dmarc=pass (p=reject dis=none) header.from=example.com
+Received: from out.mail.example.com (out.mail.example.com [192.0.2.25])
+	by mx.example.net (Postfix) with ESMTPS id 1A2B3C4D5E
+	for <alice@example.net>; Sat, 26 Dec 2026 02:00:05 +0000
+Received: from app01.example.com ([IPv6:2001:db8::10])
+	by out.mail.example.com with ESMTPSA id xyz123
+	(version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384);
+	Fri, 25 Dec 2026 18:00:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; d=example.com; s=s1; h=from:to:subject:date; bh=abc=; b=AbCdEf12
+From: "Example Shop" <orders@example.com>
+To: alice@example.net
+Subject: =?UTF-8?B?xJDGoW4gaMOgbmcgIzEwMDEgxJHDoyBnaWFv?=
+Date: Sat, 26 Dec 2026 08:59:58 +0700
+Message-ID: <20261226015958.1001@example.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Your order has shipped.
