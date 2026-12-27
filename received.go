@@ -99,10 +99,10 @@ type token struct {
 func tokenize(s string) []token {
 	var out []token
 	for i := 0; i < len(s); {
-		switch c := s[i]; {
-		case c == ' ' || c == '\t':
+		switch s[i] {
+		case ' ', '\t':
 			i++
-		case c == '(':
+		case '(':
 			j := closingParen(s, i)
 			if j < 0 {
 				// Unbalanced: the rest of the header is the comment.
