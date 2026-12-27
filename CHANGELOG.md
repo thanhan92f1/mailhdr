@@ -6,7 +6,16 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-27
+
 ### Added
+
+- `mailhdr` command: text report (headers, trusted authentication results,
+  hop table, findings) or `-json`, `-authserv-id`, `-slow-hop`, `-skew`,
+  `-strict`, `-q`; reads files or stdin; control characters from headers
+  are neutralised before printing.
+- Release binaries for Linux, macOS, Windows (amd64, arm64) and FreeBSD (amd64) with
+  SHA256SUMS.
 
 - `Parse` / `FromHeader`: read the header section of a message (eml, mbox
   entry or pasted headers), decode RFC 2047 words, list Received hops
@@ -17,3 +26,6 @@ All notable changes to this project are documented here. The format follows
   missing or repeated mandatory headers, Reply-To and display-name tricks,
   clock skew, slow hops and Date drift. Only the topmost (or a chosen
   authserv-id's) Authentication-Results headers are trusted.
+
+[Unreleased]: https://github.com/thanhan92f1/mailhdr/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/thanhan92f1/mailhdr/releases/tag/v0.1.0
